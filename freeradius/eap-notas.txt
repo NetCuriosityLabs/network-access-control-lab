@@ -1,0 +1,13 @@
+Modificar solo los parámetros dentro de las secciones existentes de mods-enabled/eap (FreeRADIUS 3.0.26):
+default_eap_type = peap
+[tls-config tls-common]
+private_key_file = /etc/freeradius/3.0/certs/server.key
+certificate_file = /etc/freeradius/3.0/certs/server.crt
+ca_file = /etc/freeradius/3.0/certs/ca.crt
+tls_min_version = "1.2"
+[peap]
+tls = tls-common
+default_eap_type = mschapv2
+use_tunneled_reply = yes
+virtual_server = "inner-tunnel"
+Validar con freeradius -XC. No es un archivo EAP completo. Los corchetes son etiquetas explicativas.

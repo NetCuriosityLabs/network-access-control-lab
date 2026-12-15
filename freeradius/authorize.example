@@ -1,0 +1,9 @@
+trabajador Cleartext-Password := "REEMPLAZAR_CLAVE_TRABAJADOR"
+    Tunnel-Type = VLAN,
+    Tunnel-Medium-Type = IEEE-802,
+    Tunnel-Private-Group-Id = "110"
+
+invitado Cleartext-Password := "REEMPLAZAR_CLAVE_INVITADO"
+    Tunnel-Type = VLAN,
+    Tunnel-Medium-Type = IEEE-802,
+    Tunnel-Private-Group-Id = "120"

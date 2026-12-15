@@ -1,0 +1,28 @@
+# Archivos privados y credenciales
+*.key
+*.pem
+*.p12
+*.pfx
+*.csr
+*.srl
+*.crt
+.env
+secrets/
+*.pcap
+*.pcapng
+*.log
+*.backup
+*.bak
+*.iso
+*.img
+*.qcow2
+*.vmdk
+*.vdi
+*.bin
+project-files/
+*_PRIVADO.zip
+trabajador.conf
+invitado.conf
+invalido.conf
+# Documentacion pendiente de revision
+/docs/

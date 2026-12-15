@@ -1,0 +1,42 @@
+! Plantilla reconstruida. WAN: adaptar a tap0 real.
+hostname R1-CORE
+interface GigabitEthernet1/0
+ no ip address
+ no shutdown
+interface GigabitEthernet1/0.110
+ encapsulation dot1Q 110
+ ip address 192.168.110.1 255.255.255.0
+ ip nat inside
+interface GigabitEthernet1/0.120
+ encapsulation dot1Q 120
+ ip address 192.168.120.1 255.255.255.0
+ ip nat inside
+interface GigabitEthernet1/0.130
+ encapsulation dot1Q 130
+ ip address 192.168.130.1 255.255.255.0
+ ip nat inside
+ip dhcp excluded-address 192.168.110.1 192.168.110.20
+ip dhcp pool CORPORATIVA
+ network 192.168.110.0 255.255.255.0
+ default-router 192.168.110.1
+ dns-server 1.1.1.1 8.8.8.8
+ip dhcp excluded-address 192.168.120.1 192.168.120.20
+ip dhcp pool INVITADOS
+ network 192.168.120.0 255.255.255.0
+ default-router 192.168.120.1
+ dns-server 1.1.1.1 8.8.8.8
+ip access-list extended ACL-INVITADOS
+ deny ip any 192.168.110.0 0.0.0.255
+ deny ip any 192.168.130.0 0.0.0.255
+ permit ip any any
+interface GigabitEthernet1/0.120
+ ip access-group ACL-INVITADOS in
+interface GigabitEthernet6/0
+ ! Configurar IP y ruta por defecto según Cloud/tap0
+ ip nat outside
+ no shutdown
+ip access-list standard ACL-NAT
+ permit 192.168.110.0 0.0.0.255
+ permit 192.168.120.0 0.0.0.255
+ permit 192.168.130.0 0.0.0.255
+ip nat inside source list ACL-NAT interface GigabitEthernet6/0 overload

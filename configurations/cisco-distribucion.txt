@@ -1,0 +1,17 @@
+! Plantilla reconstruida. Si la imagen lo requiere, configurar encapsulation dot1q.
+vlan 110
+ name CORPORATIVA
+vlan 120
+ name INVITADOS
+vlan 130
+ name SERVIDORES
+interface Gi0/0
+ switchport mode trunk
+ switchport trunk allowed vlan 110,120,130
+interface Gi0/1
+ switchport mode trunk
+ switchport trunk allowed vlan 110,120
+interface Gi3/3
+ switchport mode access
+ switchport access vlan 130
+ spanning-tree portfast

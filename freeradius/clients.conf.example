@@ -1,0 +1,5 @@
+client SW-ACCESO {
+    ipaddr = 192.168.99.2
+    secret = REEMPLAZAR_SECRETO
+    require_message_authenticator = yes
+}

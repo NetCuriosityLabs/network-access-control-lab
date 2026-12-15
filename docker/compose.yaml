@@ -1,0 +1,9 @@
+services:
+  nginx:
+    image: nginx:alpine
+    container_name: nginx-nac
+    restart: unless-stopped
+    ports:
+      - "192.168.130.10:80:80"
+    volumes:
+      - ./html:/usr/share/nginx/html:ro
