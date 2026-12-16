@@ -35,7 +35,9 @@ La misma MAC virtual y el mismo puerto ether3 recibieron VLAN distintas según i
 
 ## Documentacion técnica
 
-El informe técnico se encuentran actualmente en revision y serán incorporados en una próxima actualizacion del repositorio.
+El informe técnico describe la arquitectura, los protocolos, la configuracion, las evidencias, las incidencias y las conclusiones del laboratorio.
+
+[Consultar informe técnico completo (PDF).](docs/Informe NAC 8021X FreeRADIUS.pdf)
 ## Límites
 NAC básico basado en identidad; no evalúa postura de dispositivos. PEAP/MSCHAPv2 fue elegido para aprendizaje. No se afirma que este entorno sea una arquitectura Zero Trust completa.
 
